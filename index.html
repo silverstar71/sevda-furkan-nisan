@@ -1644,23 +1644,28 @@
       /* ---------------------------------------------------------
          8. NATIVE SHARE BUTTON (FINAL PAGE)
       --------------------------------------------------------- */
-      const shareInviteBtn = document.getElementById('shareInviteBtn');
+            const shareInviteBtn = document.getElementById('shareInviteBtn');
       const shareInviteLabel = document.getElementById('shareInviteLabel');
       shareInviteBtn.addEventListener('click', async () => {
-        const shareData = {
-          title: 'Sevda & Furkan — Nişan Davetiyesi',
-          text: '30 Ocak 2027, Cumartesi · 19:00 · Victoria Organizasyon, Ankara. Sonsuzluğa adım attığımız bu özel geceye davetlisiniz.',
-          url: window.location.href
-        };
+        const shareText =
+          'Sevgili dostlarımız,\n' +
+          'Sonsuzluğa adım attığımız nişan gecemizde sizleri de aramızda görmekten mutluluk duyarız. 🤍✨\n' +
+          '🗓️ 30 Ocak 2027 · 19:00 · Victoria Organizasyon, Ankara\n' +
+          '💌 Dijital davetiyemiz:';
+        const shareUrl = window.location.href;
         if (navigator.share) {
           try {
-            await navigator.share(shareData);
+            await navigator.share({
+              title: 'Sevda & Furkan — Nişan Davetiyesi',
+              text: shareText,
+              url: shareUrl
+            });
             return;
           } catch (_) { }
         }
         try {
-          await navigator.clipboard.writeText(window.location.href);
-          shareInviteLabel.textContent = 'Link Kopyalandı ✓';
+          await navigator.clipboard.writeText(shareText + ' ' + shareUrl);
+          shareInviteLabel.textContent = 'Mesaj Kopyalandı ✓';
           setTimeout(() => { shareInviteLabel.textContent = 'Davetiyeyi Paylaş'; }, 2000);
         } catch (_) { }
       });
